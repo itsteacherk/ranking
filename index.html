@@ -634,10 +634,10 @@ async function render() {
     const buildBadgesHTML = (badges) => {
       if (!badges || badges.length === 0) return '';
       return `<div class="badges-row">${badges.map(b => `
-        <div class="badge-chip">
-          ${b.emoji}
-          <div class="tooltip"><strong>${b.nome}</strong><br>${b.desc}</div>
-        </div>`).join('')}
+        <div class="badge-chip" style="width:auto; border-radius:20px; padding: 6px 10px; gap:5px;">
+  ${b.emoji} <span style="font-size:11px; font-weight:800; color:#6d28d9;">${b.nome}</span>
+  <div class="tooltip">${b.desc}</div>
+</div>`).join('')}
       </div>`;
     };
 
