@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 English World Cup — Ranking</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:   #ec4899;
+  --pink-l: #fce7f3;
+  --purple: #8b5cf6;
+  --purple-l: #ede9fe;
+  --blue:   #60a5fa;
+  --blue-l: #e0f2fe;
+  --green:  #34d399;
+  --green-l:#d1fae5;
+  --yellow: #fbbf24;
+  --yellow-l:#fef3c7;
+  --text:   #1f2937;
+  --muted:  #9ca3af;
+  --card:   #ffffff;
+  --radius: 24px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 45%, #d1fae5 100%);
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  color: var(--text);
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  animation: fadeDown 0.6s ease both;
+}
+.header h1 {
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.header .subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  animation: fadeUp 0.5s ease 0.1s both;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.progress-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.progress-dates {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.progress-track {
+  background: #f3f4f6;
+  border-radius: 99px;
+  height: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  transition: width 1.2s cubic-bezier(.22,1,.36,1);
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 3px; right: 6px;
+  width: 6px; height: 6px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+.progress-pct {
+  font-size: 13px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.progress-remaining {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #e5e7eb, transparent);
+  border-radius: 99px;
+}
+
+/* ── PODIUM CARDS ── */
+.podium-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.podium-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.podium-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+}
+
+/* place accent strip */
+.podium-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  border-radius: 99px 0 0 99px;
+}
+.place-1::before { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.place-2::before { background: linear-gradient(180deg, #94a3b8, #64748b); }
+.place-3::before { background: linear-gradient(180deg, #cd7c4a, #a85e34); }
+.place-4::before { background: linear-gradient(180deg, var(--purple), #7c3aed); }
+.place-5::before { background: linear-gradient(180deg, var(--blue), #3b82f6); }
+
+/* subtle bg tint for top 3 */
+.place-1 { background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); }
+.place-2 { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); }
+.place-3 { background: linear-gradient(135deg, #fff7f0 0%, #ffffff 100%); }
+
+.rank-emoji {
+  font-size: 30px;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+.student-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+.week-score {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.week-score span {
+  color: var(--purple);
+}
+
+.score-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+.total-score {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+.place-1 .total-score { color: #f59e0b; }
+.place-2 .total-score { color: #64748b; }
+.place-3 .total-score { color: #a85e34; }
+.place-4 .total-score { color: var(--purple); }
+.place-5 .total-score { color: var(--blue); }
+
+.score-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ── BADGES ROW ── */
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.badge-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-l), var(--blue-l));
+  font-size: 18px;
+  cursor: default;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid rgba(139,92,246,0.15);
+}
+.badge-chip:hover {
+  transform: scale(1.25);
+  box-shadow: 0 4px 16px rgba(139,92,246,0.25);
+  z-index: 10;
+}
+
+/* Tooltip */
+.badge-chip .tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 100;
+  max-width: 200px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+.badge-chip .tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1f2937;
+}
+.badge-chip:hover .tooltip { opacity: 1; }
+
+/* ── WEEKLY PODIUM ── */
+.weekly-section {
+  margin-bottom: 32px;
+  animation: fadeUp 0.5s ease 0.3s both;
+}
+.weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.weekly-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.2s;
+}
+.weekly-card:hover { transform: translateY(-3px); }
+.weekly-rank { font-size: 24px; margin-bottom: 6px; }
+.weekly-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weekly-pts {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.weekly-pts span {
+  color: var(--pink);
+  font-size: 13px;
+}
+
+/* ── LOADING / ERROR ── */
+.loading-wrap, .error-wrap {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+}
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── STAGGER DELAYS ── */
+.podium-card:nth-child(1) { animation-delay: 0.15s; }
+.podium-card:nth-child(2) { animation-delay: 0.22s; }
+.podium-card:nth-child(3) { animation-delay: 0.29s; }
+.podium-card:nth-child(4) { animation-delay: 0.36s; }
+.podium-card:nth-child(5) { animation-delay: 0.43s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .header h1 { font-size: 24px; }
+  .podium-card { padding: 14px 16px; gap: 12px; }
+  .student-name { font-size: 15px; }
+  .total-score { font-size: 22px; }
+  .weekly-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .weekly-card { padding: 12px 8px; }
+  .weekly-name { font-size: 11px; }
+}
+
+.no-data {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(236,72,153,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.refresh-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(236,72,153,0.45); }
+.refresh-btn:active { transform: scale(0.97); }
+
+.last-updated {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌍 English World Cup</h1>
+  <p class="subtitle">Ranking Geral da Competição</p>
+</div>
+
+<div id="app">
+  <div class="loading-wrap">
+    <div class="spinner"></div>
+    Carregando ranking...
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  CONFIGURAÇÃO — Substitua pelos IDs corretos das abas
+// ═══════════════════════════════════════════════════════
+const SHEET_ID = '2PACX-1vRWL55SKL9YmOKhYSH2FmjuJsbftZ6J7g_sosJWXyTotngXj24POuxja055vMwWGZR1ju9s4blb5_CT';
+
+// GIDs de cada aba (visíveis na URL ?gid=XXXX)
+const GIDS = {
+  config:         0,
+  alunos:         1996344435,
+  pontuacao:      2117440871,
+  badges:         1323117595,
+  badges_alunos:  635203128,
+  ranking_semanal:456909066
+};
+
+// URL base para CSV (mais limpo que pubhtml para parsing)
+const csvUrl = (gid) =>
+  `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/pub?gid=${gid}&single=true&output=csv`;
+
+// ── Emoji e label por posição no pódio ──
+const PLACE_META = [
+  { emoji: '🥇', cls: 'place-1' },
+  { emoji: '🥈', cls: 'place-2' },
+  { emoji: '🥉', cls: 'place-3' },
+  { emoji: '⭐', cls: 'place-4' },
+  { emoji: '⭐', cls: 'place-5' },
+];
+
+// ── Parse CSV simples ──
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  if (lines.length < 2) return [];
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  return lines.slice(1).map(line => {
+    // Handle quoted values with commas
+    const cols = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { inQ = !inQ; }
+      else if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else cur += c;
+    }
+    cols.push(cur.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (cols[i] || '').replace(/^"|"$/g, '').trim());
+    return obj;
+  }).filter(r => Object.values(r).some(v => v !== ''));
+}
+
+async function fetchCSV(gid) {
+  const res = await fetch(csvUrl(gid));
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return parseCSV(await res.text());
+}
+
+// ── Cálculo de progresso temporal ──
+function calcProgress(inicio, fim) {
+  const start = new Date(inicio).getTime();
+  const end   = new Date(fim).getTime();
+  const now   = Date.now();
+  const pct   = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
+  const msLeft = Math.max(0, end - now);
+  const hoursLeft = Math.ceil(msLeft / 3600000);
+  const daysLeft  = Math.floor(hoursLeft / 24);
+  return { pct: pct.toFixed(1), hoursLeft, daysLeft };
+}
+
+// ── Render principal ──
+async function render() {
+  const app = document.getElementById('app');
+  try {
+    // Fetch paralelo de todos os CSVs
+    const [configRows, alunosRows, pontuacaoRows, badgesRows, badgesAlunosRows, rankingSemanalRows] =
+      await Promise.all([
+        fetchCSV(GIDS.config),
+        fetchCSV(GIDS.alunos),
+        fetchCSV(GIDS.pontuacao),
+        fetchCSV(GIDS.badges),
+        fetchCSV(GIDS.badges_alunos),
+        fetchCSV(GIDS.ranking_semanal),
+      ]);
+
+    // ── Processar CONFIG ──
+    const cfg = {};
+    configRows.forEach(r => {
+      const key = (r['chave'] || r['Chave'] || r[Object.keys(r)[0]] || '').toLowerCase();
+      const val = r['valor'] || r['Valor'] || r[Object.keys(r)[1]] || '';
+      cfg[key] = val;
+    });
+    const dataInicio    = cfg['data_inicio']   || '2025-06-08';
+    const dataFim       = cfg['data_fim']       || '2025-06-26';
+    const semanaAtual   = parseInt(cfg['semana_atual'] || '1');
+    const semanAnterior = semanaAtual - 1;
+
+    // ── Processar ALUNOS ──
+    const alunosMap = {};
+    alunosRows.forEach(r => {
+      const id = r['id'] || r['Id'] || r['ID'];
+      const nome = r['nome'] || r['Nome'];
+      const ativo = (r['ativo'] || r['Ativo'] || 'TRUE').toUpperCase();
+      if (id && ativo !== 'FALSE') alunosMap[id] = nome;
+    });
+
+    // ── Processar PONTUAÇÃO ──
+    // Soma total por aluno + pontos da semana anterior
+    const totalPts = {};
+    const semAnteriorPts = {};
+    pontuacaoRows.forEach(r => {
+      const aid    = r['aluno_id'] || r['Aluno_id'] || r['aluno_Id'];
+      const sem    = parseInt(r['semana'] || r['Semana'] || '0');
+      const pts    = parseFloat(r['pontos'] || r['Pontos'] || '0') || 0;
+      if (!aid) return;
+      totalPts[aid] = (totalPts[aid] || 0) + pts;
+      if (sem === semanAnterior) semAnteriorPts[aid] = (semAnteriorPts[aid] || 0) + pts;
+    });
+
+    // ── Top 5 ranking geral ──
+    const ranking = Object.entries(alunosMap)
+      .map(([id, nome]) => ({
+        id, nome,
+        total: totalPts[id] || 0,
+        semAnterior: semAnteriorPts[id] || null,
+      }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 5);
+
+    // ── Processar BADGES catálogo ──
+    const badgeCatalog = {};
+    badgesRows.forEach(r => {
+      const bid   = r['badge_id'] || r['Badge_id'] || r['id'];
+      const emoji = r['emoji']    || r['Emoji']    || '';
+      const nome  = r['nome']     || r['Nome']     || '';
+      const desc  = r['descricao']|| r['Descricao']|| r['descrição'] || '';
+      if (bid) badgeCatalog[bid] = { emoji, nome, desc };
+    });
+
+    // ── Processar BADGES_ALUNOS (semana anterior) ──
+    // Agrupa badges por aluno, filtrado pela semana anterior
+    const badgesPorAluno = {};
+    badgesAlunosRows.forEach(r => {
+      const aid = r['aluno_id'] || r['Aluno_id'];
+      const bid = r['badge_id'] || r['Badge_id'];
+      const sem = parseInt(r['semana'] || r['Semana'] || '0');
+      if (!aid || !bid) return;
+      if (semanAnterior > 0 && sem !== semanAnterior) return;
+      if (!badgesPorAluno[aid]) badgesPorAluno[aid] = [];
+      if (badgeCatalog[bid]) badgesPorAluno[aid].push(badgeCatalog[bid]);
+    });
+
+    // ── Processar RANKING_SEMANAL (semana anterior) ──
+    const topSemanal = rankingSemanalRows
+      .filter(r => parseInt(r['semana'] || r['Semana'] || '0') === semanAnterior)
+      .sort((a, b) => parseInt(a['posicao'] || a['Posicao'] || '99') - parseInt(b['posicao'] || b['Posicao'] || '99'))
+      .slice(0, 3)
+      .map(r => {
+        const aid = r['aluno_id'] || r['Aluno_id'];
+        return {
+          posicao: parseInt(r['posicao'] || r['Posicao'] || '0'),
+          nome: alunosMap[aid] || '—',
+          pts: semAnteriorPts[aid] || 0,
+        };
+      });
+
+    // ── Progresso temporal ──
+    const prog = calcProgress(dataInicio, dataFim);
+
+    // ── BUILD HTML ──
+    const fmtDate = (iso) => {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    };
+
+    const progressHTML = `
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">⏱ Progresso da Competição</span>
+          <span class="progress-dates">${fmtDate(dataInicio)} → ${fmtDate(dataFim)}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-pct">${prog.pct}% concluído</span>
+          <span class="progress-remaining">
+            ${prog.daysLeft > 0 ? `${prog.daysLeft}d e ${prog.hoursLeft % 24}h restantes` : prog.hoursLeft > 0 ? `${prog.hoursLeft}h restantes` : 'Competição encerrada! 🎉'}
+          </span>
+        </div>
+      </div>`;
+
+    const buildBadgesHTML = (badges) => {
+      if (!badges || badges.length === 0) return '';
+      return `<div class="badges-row">${badges.map(b => `
+        <div class="badge-chip">
+          ${b.emoji}
+          <div class="tooltip"><strong>${b.nome}</strong><br>${b.desc}</div>
+        </div>`).join('')}
+      </div>`;
+    };
+
+    const podiumHTML = ranking.length === 0
+      ? `<div class="no-data">Ainda não há pontuações registradas. 📊</div>`
+      : `<div class="podium-list">${ranking.map((s, i) => {
+          const meta = PLACE_META[i];
+          const badges = badgesPorAluno[s.id] || [];
+          const semTxt = semanAnterior > 0 && s.semAnterior !== null
+            ? `Semana ${semanAnterior}: <span>${s.semAnterior} pts</span>`
+            : semanAnterior > 0
+            ? `Semana ${semanAnterior}: <span>—</span>`
+            : '';
+          return `
+          <div class="podium-card ${meta.cls}">
+            <div class="rank-emoji">${meta.emoji}</div>
+            <div class="student-info">
+              <div class="student-name">${s.nome}</div>
+              ${semTxt ? `<div class="week-score">${semTxt}</div>` : ''}
+              ${buildBadgesHTML(badges)}
+            </div>
+            <div class="score-block">
+              <div class="total-score">${s.total}</div>
+              <div class="score-label">pontos</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+
+    const weeklyRankEmojis = ['🥇','🥈','🥉'];
+    const weeklyHTML = semanAnterior > 0 && topSemanal.length > 0
+      ? `<div class="weekly-section">
+          <div class="section-title">🏅 Top Semana ${semanAnterior}</div>
+          <div class="weekly-grid">
+            ${topSemanal.map((s, i) => `
+            <div class="weekly-card">
+              <div class="weekly-rank">${weeklyRankEmojis[i]}</div>
+              <div class="weekly-name">${s.nome}</div>
+              <div class="weekly-pts">Pts: <span>${s.pts}</span></div>
+            </div>`).join('')}
+          </div>
+        </div>`
+      : '';
+
+    const now = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+
+    app.innerHTML = `
+      ${progressHTML}
+      <div class="section-title">🏆 Pódio Geral</div>
+      ${podiumHTML}
+      ${weeklyHTML}
+      <div style="text-align:center">
+        <button class="refresh-btn" onclick="init()">↻ Atualizar ranking</button>
+      </div>
+      <p class="last-updated">Última atualização: ${now}</p>
+    `;
+
+    // Animate progress bar
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const fill = document.getElementById('progFill');
+      if (fill) fill.style.width = prog.pct + '%';
+    }));
+
+  } catch (err) {
+    console.error(err);
+    app.innerHTML = `
+      <div class="error-wrap">
+        ⚠️ Não foi possível carregar os dados.<br>
+        <small style="opacity:.7">${err.message}</small><br><br>
+        <button class="refresh-btn" onclick="init()">↻ Tentar novamente</button>
+      </div>`;
+  }
+}
+
+async function init() {
+  document.getElementById('app').innerHTML = `
+    <div class="loading-wrap">
+      <div class="spinner"></div>
+      Carregando ranking...
+    </div>`;
+  await render();
+}
+
+init();
+</script>
+</body>
+</html>
